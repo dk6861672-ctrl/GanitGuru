@@ -506,7 +506,9 @@
 
 <!-- ==================== LANDING PAGE ==================== -->
 <div id="landingPage">
-  <div class="landing-header">
+  <div class="landing-header" style="position:relative;">
+    <button class="main-corner-btn main-btn-help" onclick="openHelpModal()" style="position:absolute;top:1rem;left:1rem;">🛠️ Help / Dev</button>
+    <button class="main-corner-btn main-btn-quiz" onclick="openGlobalQuiz()" style="position:absolute;top:1rem;right:1rem;">🏆 Quick Quiz</button>
     <span class="landing-icon">📐</span>
     <h1>MATH IIT JEE</h1>
     <div class="landing-sub">Complete Interactive Study Guide • NCERT Aligned</div>
@@ -1620,40 +1622,94 @@
 
     <div style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border);">
 
-      <!-- DEVELOPER -->
-      <div style="background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(124,77,255,.1));border:1px solid rgba(255,215,0,.25);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:12px;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <span style="font-size:26px;">👨‍💻</span>
-          <div>
-            <div style="font-size:10px;font-weight:700;color:var(--text-sec);letter-spacing:2px;text-transform:uppercase;">Developer / Creator</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">DEEPESH KUMAR</div>
+      <div style="text-align:center;margin-bottom:1.2rem;">
+        <div style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--text-sec);letter-spacing:3px;text-transform:uppercase;">✦ The Team Behind This Platform ✦</div>
+      </div>
+
+      <!-- DEVELOPER — DEEPESH -->
+      <div id="deepeshCard" onclick="toggleCard('deepeshCard')" style="cursor:pointer;background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(124,77,255,.15));border:1px solid rgba(255,215,0,.35);border-radius:16px;padding:1.2rem 1.3rem;margin-bottom:12px;transition:all .25s;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--purple2));"></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF8C00);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 0 18px rgba(255,215,0,.4);">🧠</div>
+          <div style="flex:1;">
+            <div style="font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:2px;">👑 Creator &amp; Lead Developer</div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;background:linear-gradient(90deg,var(--gold),#FF8C00,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;text-shadow:none;">D E E P E S H &nbsp; K U M A R</div>
           </div>
+          <span id="deepeshArrow" style="color:var(--gold);font-size:18px;transition:transform .3s;">▼</span>
         </div>
-        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;">
-          The mind behind this entire project — Deepesh Kumar designed, coded, and crafted every pixel of this Math IIT JEE guide from scratch. With a passion for making complex mathematics accessible and visually engaging, he built this interactive platform to empower every IIT JEE aspirant to study smarter, not harder. 🚀
+        <div id="deepeshBody">
+          <div style="font-size:13px;color:var(--text);line-height:1.8;background:rgba(0,0,0,.25);border-radius:10px;padding:10px 14px;border-left:3px solid var(--gold);">
+            💡 <strong style="color:var(--gold);">Deepesh Kumar</strong> — the visionary mind who built this entire platform from ground zero. Every formula, every animation, every quiz question — all handcrafted by him. His dedication to making Math beautiful and IIT JEE achievable is what makes this platform truly special. 
+            <br><br>
+            <span style="color:var(--gold2);">🚀 "I didn't just build a website — I built a weapon for every IIT JEE aspirant."</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.3);">⚡ Full Stack Dev</span>
+            <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;background:rgba(124,77,255,.12);color:var(--purple2);border:1px solid rgba(124,77,255,.3);">🎨 UI Designer</span>
+            <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;background:rgba(255,64,129,.1);color:var(--pink);border:1px solid rgba(255,64,129,.3);">📐 Math Enthusiast</span>
+          </div>
         </div>
       </div>
 
-      <!-- SUPPORTER -->
-      <div style="background:linear-gradient(135deg,rgba(0,229,255,.07),rgba(0,230,118,.08));border:1px solid rgba(0,229,255,.22);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:14px;">
+      <!-- SUPPORTER — HALENDER -->
+      <div style="background:linear-gradient(135deg,rgba(0,229,255,.07),rgba(0,230,118,.08));border:1px solid rgba(0,229,255,.22);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:12px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <span style="font-size:26px;">🌟</span>
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00E5FF,#00E676);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 14px rgba(0,229,255,.3);">🌟</div>
           <div>
-            <div style="font-size:10px;font-weight:700;color:var(--text-sec);letter-spacing:2px;text-transform:uppercase;">Supported &amp; Guided By</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">HALENDER KUMAR</div>
+            <div style="font-size:10px;font-weight:700;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;">Supported &amp; Guided By</div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">HALENDER KUMAR</div>
           </div>
         </div>
-        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;">
-          The guiding force and backbone of this project — Halender Kumar provided unwavering support, valuable guidance, and constant encouragement throughout the development journey. His insights and mentorship helped shape this platform into the polished, student-friendly tool it is today. A true pillar of strength behind the scenes. 💪
+        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;border-left:3px solid var(--cyan);padding-left:10px;">
+          The guiding force and backbone of this project — always there with the right words at the right time. His unwavering support and mentorship shaped this platform into what it is. 💪
         </div>
       </div>
 
-      <div style="text-align:center;">
-        <div style="font-size:12px;color:var(--text-sec);letter-spacing:.5px;">Made with 💜 for IIT JEE Aspirants</div>
+      <!-- HELPING HAND — AMAR -->
+      <div style="background:linear-gradient(135deg,rgba(255,64,129,.08),rgba(255,160,0,.08));border:1px solid rgba(255,64,129,.28);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF4081,#FFA500);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 14px rgba(255,64,129,.3);">🤝</div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--pink);letter-spacing:2px;text-transform:uppercase;">🙏 Helping Hand</div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;background:linear-gradient(90deg,var(--pink),#FFA500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">AMAR</div>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;border-left:3px solid var(--pink);padding-left:10px;">
+          A true friend and a constant helping hand — Amar stood by through every late-night session and every doubt. His genuine support and encouraging spirit kept the energy alive when it was needed the most. Teri dosti ka shukriya, bhai. 🔥
+        </div>
+      </div>
+
+      <!-- HELPING HAND — ARNAV -->
+      <div style="background:linear-gradient(135deg,rgba(179,136,255,.08),rgba(0,229,255,.07));border:1px solid rgba(179,136,255,.28);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#B388FF,#00E5FF);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 14px rgba(179,136,255,.3);">🤝</div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--purple2);letter-spacing:2px;text-transform:uppercase;">🙏 Helping Hand</div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;background:linear-gradient(90deg,var(--purple2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">ARNAV</div>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;border-left:3px solid var(--purple2);padding-left:10px;">
+          Smart, sharp, and always ready to help — Arnav brought fresh ideas, honest feedback, and a positive energy that made this journey smoother. His contributions, big and small, are woven into every corner of this platform. Respect, Arnav bhai. 🌟
+        </div>
+      </div>
+
+      <div style="text-align:center;padding:10px 0;">
+        <div style="font-size:12px;color:var(--text-sec);letter-spacing:.5px;">Made with 💜 for every IIT JEE Aspirant who dares to dream big</div>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+function toggleCard(id) {
+  var body = document.getElementById('deepeshBody');
+  var arrow = document.getElementById('deepeshArrow');
+  if (!body) return;
+  var isHidden = body.style.display === 'none';
+  body.style.display = isHidden ? 'block' : 'none';
+  arrow.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(-90deg)';
+}
+</script>
 
 <!-- ==================== GLOBAL QUIZ MODAL ==================== -->
 <div id="globalQuizModal">
