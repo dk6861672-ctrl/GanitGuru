@@ -500,6 +500,98 @@
     .tooltip-wrap { position:relative; display:inline-block; }
     .tooltip-tip { visibility:hidden; opacity:0; background:#1a0f3a; border:1px solid var(--border); color:var(--text); font-size:12px; font-family:'JetBrains Mono',monospace; border-radius:8px; padding:8px 12px; position:absolute; z-index:100; bottom:130%; left:50%; transform:translateX(-50%); white-space:nowrap; transition:opacity .2s; pointer-events:none; box-shadow:0 4px 16px rgba(0,0,0,.5); }
     .tooltip-wrap:hover .tooltip-tip { visibility:visible; opacity:1; }
+
+    /* ======= BOOKS PAGES ======= */
+    #booksPage, #booksClassPage { display:none; position:relative; z-index:1; min-height:100vh; }
+
+    .books-page-header {
+      background:linear-gradient(135deg,#0a0030 0%,#1a0a4a 40%,#0a1a30 100%);
+      border-bottom:2px solid var(--cyan);
+      padding:2.5rem 1rem 2rem; text-align:center;
+      overflow:hidden; position:relative;
+    }
+    .books-page-header::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(0,229,255,.03) 20px,rgba(0,229,255,.03) 21px); }
+    .books-page-header::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--purple2),var(--cyan),var(--gold),transparent); }
+    .books-page-header h1 { font-family:'Rajdhani',sans-serif; font-size:32px; font-weight:700; background:linear-gradient(90deg,var(--cyan),var(--purple2),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:3px; margin-bottom:6px; }
+    .books-page-header .bph-sub { color:var(--text-sec); font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; }
+    .books-back-btn { position:absolute; top:1rem; left:1rem; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:var(--text); font-size:12px; font-weight:700; padding:6px 14px; border-radius:20px; cursor:pointer; font-family:'Baloo 2',cursive; letter-spacing:.5px; transition:all .2s; z-index:10; }
+    .books-back-btn:hover { background:rgba(0,229,255,.15); border-color:var(--cyan); color:var(--cyan); }
+
+    .books-container { max-width:1000px; margin:0 auto; padding:2rem .75rem 4rem; }
+
+    .books-class-grid { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-bottom:2rem; }
+    .books-class-card { flex:1; min-width:130px; max-width:175px; background:linear-gradient(135deg,#0d0820,#130a28); border-radius:18px; border:1px solid var(--border); padding:1.3rem 1rem 1.1rem; cursor:pointer; position:relative; overflow:hidden; transition:all .25s ease; text-align:center; }
+    .books-class-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; opacity:.9; }
+    .books-class-card.bc6::before  { background:linear-gradient(90deg,#FF6E6E,#FF4081); }
+    .books-class-card.bc7::before  { background:linear-gradient(90deg,#FFA500,#FFD700); }
+    .books-class-card.bc8::before  { background:linear-gradient(90deg,#00E676,#00BCD4); }
+    .books-class-card.bc9::before  { background:linear-gradient(90deg,#B388FF,#7C4DFF); }
+    .books-class-card.bc10::before { background:linear-gradient(90deg,#00E5FF,#0091EA); }
+    .books-class-card.bc11::before { background:linear-gradient(90deg,var(--cyan),var(--purple2)); }
+    .books-class-card.bc12::before { background:linear-gradient(90deg,var(--gold),var(--gold2)); }
+    .books-class-card:hover { transform:translateY(-5px); }
+    .books-class-card.bc6:hover  { box-shadow:0 14px 36px rgba(255,64,129,.22);  border-color:rgba(255,64,129,.35); }
+    .books-class-card.bc7:hover  { box-shadow:0 14px 36px rgba(255,165,0,.22);   border-color:rgba(255,165,0,.35); }
+    .books-class-card.bc8:hover  { box-shadow:0 14px 36px rgba(0,230,118,.22);   border-color:rgba(0,230,118,.35); }
+    .books-class-card.bc9:hover  { box-shadow:0 14px 36px rgba(124,77,255,.22);  border-color:rgba(124,77,255,.35); }
+    .books-class-card.bc10:hover { box-shadow:0 14px 36px rgba(0,229,255,.22);   border-color:rgba(0,229,255,.35); }
+    .books-class-card.bc11:hover { box-shadow:0 14px 36px rgba(0,229,255,.2);    border-color:rgba(0,229,255,.35); }
+    .books-class-card.bc12:hover { box-shadow:0 14px 36px rgba(255,215,0,.2);    border-color:rgba(255,215,0,.35); }
+    .bcnum { font-family:'Rajdhani',sans-serif; font-size:46px; font-weight:700; line-height:1; display:block; margin-bottom:4px; }
+    .books-class-card.bc6  .bcnum { background:linear-gradient(135deg,#FF6E6E,#FF4081); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .books-class-card.bc7  .bcnum { background:linear-gradient(135deg,#FFA500,#FFD700); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .books-class-card.bc8  .bcnum { background:linear-gradient(135deg,#00E676,#00BCD4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .books-class-card.bc9  .bcnum { background:linear-gradient(135deg,#B388FF,#7C4DFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .books-class-card.bc10 .bcnum { background:linear-gradient(135deg,#00E5FF,#0091EA); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .books-class-card.bc11 .bcnum { background:linear-gradient(135deg,var(--cyan),var(--purple2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .books-class-card.bc12 .bcnum { background:linear-gradient(135deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .bclabel { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; color:var(--text); letter-spacing:1.5px; margin-bottom:5px; }
+    .bcdesc  { font-size:10px; color:var(--text-sec); line-height:1.5; margin-bottom:8px; }
+    .bccnt   { display:inline-block; font-size:10px; font-weight:700; padding:2px 9px; border-radius:10px; letter-spacing:.5px; }
+    .books-class-card.bc6  .bccnt { background:rgba(255,64,129,.12);  border:1px solid rgba(255,64,129,.3);  color:#FF6E6E; }
+    .books-class-card.bc7  .bccnt { background:rgba(255,165,0,.12);   border:1px solid rgba(255,165,0,.3);   color:#FFD700; }
+    .books-class-card.bc8  .bccnt { background:rgba(0,230,118,.12);   border:1px solid rgba(0,230,118,.3);   color:#00E676; }
+    .books-class-card.bc9  .bccnt { background:rgba(124,77,255,.12);  border:1px solid rgba(124,77,255,.3);  color:#B388FF; }
+    .books-class-card.bc10 .bccnt { background:rgba(0,229,255,.12);   border:1px solid rgba(0,229,255,.3);   color:#00E5FF; }
+    .books-class-card.bc11 .bccnt { background:rgba(0,229,255,.12);   border:1px solid rgba(0,229,255,.3);   color:var(--cyan); }
+    .books-class-card.bc12 .bccnt { background:rgba(255,215,0,.12);   border:1px solid rgba(255,215,0,.3);   color:var(--gold); }
+
+    /* Individual book cards */
+    .book-cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-bottom:2rem; }
+    .book-card { background:linear-gradient(135deg,#0d0820,#130a28); border-radius:16px; border:1px solid var(--border); padding:1.3rem 1.1rem; position:relative; overflow:hidden; transition:all .22s ease; }
+    .book-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--bk-accent,linear-gradient(90deg,var(--cyan),var(--purple2))); }
+    .book-card.has-pdf { cursor:pointer; }
+    .book-card.has-pdf:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,229,255,.2); border-color:rgba(0,229,255,.35); }
+    .book-card.no-pdf { opacity:.72; }
+    .bk-top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+    .bk-icon { font-size:34px; flex-shrink:0; background:rgba(255,255,255,.04); border-radius:10px; padding:7px 9px; border:1px solid var(--border); }
+    .bk-title { font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:700; color:var(--text); margin-bottom:2px; line-height:1.3; }
+    .bk-author { font-size:11px; color:var(--text-sec); }
+    .bk-tags { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px; }
+    .bk-tag { font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; background:rgba(124,77,255,.12); color:var(--purple2); border:1px solid rgba(124,77,255,.2); }
+    .bk-foot { display:flex; align-items:center; justify-content:space-between; }
+    .bk-status { font-size:11px; font-weight:700; padding:4px 9px; border-radius:8px; display:flex; align-items:center; gap:4px; }
+    .bk-status.avail { background:rgba(0,230,118,.15); color:var(--green); border:1px solid rgba(0,230,118,.3); }
+    .bk-status.soon  { background:rgba(155,143,196,.1); color:var(--text-sec); border:1px solid rgba(155,143,196,.2); }
+    .bk-openbtn { background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.3); color:var(--cyan); font-size:11px; font-weight:700; padding:5px 11px; border-radius:8px; cursor:pointer; font-family:'Baloo 2',cursive; transition:all .18s; }
+    .bk-openbtn:hover { background:rgba(0,229,255,.25); }
+
+    /* Books entry card on landing page */
+    .books-entry-card { background:linear-gradient(135deg,#0a0820,#0f1028); border:1px solid rgba(0,229,255,.25); border-radius:18px; padding:1.4rem 1.3rem; cursor:pointer; position:relative; overflow:hidden; transition:all .25s ease; width:100%; max-width:680px; margin:0 auto; }
+    .books-entry-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--cyan),var(--purple2),var(--gold)); }
+    .books-entry-card:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,229,255,.18); border-color:rgba(0,229,255,.45); }
+    .bec-inner { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .bec-icon { font-size:40px; flex-shrink:0; }
+    .bec-text { flex:1; min-width:160px; }
+    .bec-title { font-family:'Rajdhani',sans-serif; font-size:20px; font-weight:700; background:linear-gradient(90deg,var(--cyan),var(--purple2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:2px; margin-bottom:3px; }
+    .bec-desc { font-size:12px; color:var(--text-sec); line-height:1.5; margin-bottom:8px; }
+    .bec-badges { display:flex; gap:7px; flex-wrap:wrap; }
+    .bec-badge { font-size:10px; font-weight:700; padding:2px 10px; border-radius:12px; letter-spacing:.5px; }
+    .bec-badge.b1 { background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.3); color:var(--cyan); }
+    .bec-badge.b2 { background:rgba(179,136,255,.1); border:1px solid rgba(179,136,255,.3); color:var(--purple2); }
+    .bec-badge.b3 { background:rgba(255,215,0,.1); border:1px solid rgba(255,215,0,.3); color:var(--gold); }
+    .bec-arrow { font-size:26px; color:var(--cyan); transition:transform .2s; flex-shrink:0; }
+    .books-entry-card:hover .bec-arrow { transform:translateX(5px); }
   </style>
 </head>
 <body>
@@ -625,14 +717,32 @@
     </div>
   </div>
 
+  <!-- Books Library Entry -->
+  <div class="class-section" style="width:100%;max-width:680px;margin-top:.5rem;">
+    <div class="class-section-title">📖 Books Library</div>
+    <div class="books-entry-card" onclick="openBooksPage()">
+      <div class="bec-inner">
+        <div class="bec-icon">📖</div>
+        <div class="bec-text">
+          <div class="bec-title">MATH BOOKS LIBRARY</div>
+          <div class="bec-desc">Class 6 se 12 tak ki saari Math books — NCERT, RD Sharma, RS Aggarwal. PDFs ek jagah milenge.</div>
+          <div class="bec-badges">
+            <span class="bec-badge b1">📘 NCERT</span>
+            <span class="bec-badge b2">📙 RD Sharma</span>
+            <span class="bec-badge b3">📗 Class 6–12</span>
+          </div>
+        </div>
+        <div class="bec-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
   <div class="landing-footer">Made with 💜 for IIT JEE Aspirants</div>
 </div>
 
 <!-- ==================== MAIN PAGE ==================== -->
 <div id="mainPage" style="display:none;">
   <header class="main-header" style="position:relative;">
-    <button class="main-corner-btn main-btn-help" onclick="openHelpModal()">🛠️ Help / Dev</button>
-    <button class="main-corner-btn main-btn-quiz" onclick="openGlobalQuiz()">🏆 Quick Quiz</button>
     <span class="sigma-icon">📐</span>
     <h1>MATH IIT JEE</h1>
     <div class="subtitle">Class 12 — Complete Study Guide</div>
@@ -1665,34 +1775,6 @@
         </div>
       </div>
 
-      <!-- HELPING HAND — AMAR -->
-      <div style="background:linear-gradient(135deg,rgba(255,64,129,.08),rgba(255,160,0,.08));border:1px solid rgba(255,64,129,.28);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:12px;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF4081,#FFA500);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 14px rgba(255,64,129,.3);">🤝</div>
-          <div>
-            <div style="font-size:10px;font-weight:700;color:var(--pink);letter-spacing:2px;text-transform:uppercase;">🙏 Helping Hand</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;background:linear-gradient(90deg,var(--pink),#FFA500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">AMAR</div>
-          </div>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;border-left:3px solid var(--pink);padding-left:10px;">
-          A true friend and a constant helping hand — Amar stood by through every late-night session and every doubt. His genuine support and encouraging spirit kept the energy alive when it was needed the most. Teri dosti ka shukriya, bhai. 🔥
-        </div>
-      </div>
-
-      <!-- HELPING HAND — ARNAV -->
-      <div style="background:linear-gradient(135deg,rgba(179,136,255,.08),rgba(0,229,255,.07));border:1px solid rgba(179,136,255,.28);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:14px;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#B388FF,#00E5FF);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 14px rgba(179,136,255,.3);">🤝</div>
-          <div>
-            <div style="font-size:10px;font-weight:700;color:var(--purple2);letter-spacing:2px;text-transform:uppercase;">🙏 Helping Hand</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;background:linear-gradient(90deg,var(--purple2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">ARNAV</div>
-          </div>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;border-left:3px solid var(--purple2);padding-left:10px;">
-          Smart, sharp, and always ready to help — Arnav brought fresh ideas, honest feedback, and a positive energy that made this journey smoother. His contributions, big and small, are woven into every corner of this platform. Respect, Arnav bhai. 🌟
-        </div>
-      </div>
-
       <div style="text-align:center;padding:10px 0;">
         <div style="font-size:12px;color:var(--text-sec);letter-spacing:.5px;">Made with 💜 for every IIT JEE Aspirant who dares to dream big</div>
       </div>
@@ -2472,5 +2554,109 @@ function showSecurityToast(msg) {
   }, { passive: true });
 })();
 </script>
+<!-- ==================== BOOKS PAGE ==================== -->
+<div id="booksPage">
+  <div class="books-page-header">
+    <button class="books-back-btn" onclick="closeBooksPage()">← Back</button>
+    <span style="font-size:48px;display:block;margin-bottom:6px;animation:floatIcon 3s ease-in-out infinite;">📖</span>
+    <h1>MATH BOOKS LIBRARY</h1>
+    <div class="bph-sub">Class 6 se 12 tak — Saari Math Books Ek Jagah</div>
+    <div class="badge-row">
+      <span class="badge g">📘 NCERT</span>
+      <span class="badge c">📗 RD Sharma</span>
+      <span class="badge p">📙 RS Aggarwal</span>
+    </div>
+  </div>
+  <div class="books-container">
+    <div class="section-label">🏫 Middle &amp; High School</div>
+    <div class="books-class-grid">
+      <div class="books-class-card bc6"  onclick="openBooksClass(6)">  <span class="bcnum">6</span>  <div class="bclabel">CLASS VI</div>   <div class="bcdesc">Integers, Fractions, Geometry</div>   <span class="bccnt">3 Books</span></div>
+      <div class="books-class-card bc7"  onclick="openBooksClass(7)">  <span class="bcnum">7</span>  <div class="bclabel">CLASS VII</div>  <div class="bcdesc">Algebra, Triangles, Ratio</div>    <span class="bccnt">3 Books</span></div>
+      <div class="books-class-card bc8"  onclick="openBooksClass(8)">  <span class="bcnum">8</span>  <div class="bclabel">CLASS VIII</div> <div class="bcdesc">Equations, Mensuration</div>       <span class="bccnt">3 Books</span></div>
+      <div class="books-class-card bc9"  onclick="openBooksClass(9)">  <span class="bcnum">9</span>  <div class="bclabel">CLASS IX</div>   <div class="bcdesc">Polynomials, Geometry</div>        <span class="bccnt">3 Books</span></div>
+      <div class="books-class-card bc10" onclick="openBooksClass(10)"> <span class="bcnum">10</span> <div class="bclabel">CLASS X</div>    <div class="bcdesc">Quadratics, Trig, Circles</div>    <span class="bccnt">3 Books</span></div>
+    </div>
+    <div class="section-label">🎯 IIT JEE Preparation</div>
+    <div class="books-class-grid">
+      <div class="books-class-card bc11" onclick="openBooksClass(11)" style="min-width:200px;max-width:270px;"> <span class="bcnum">11</span> <div class="bclabel">CLASS XI</div>  <div class="bcdesc">NCERT, RD Sharma, S.L. Loney, Hall &amp; Knight</div> <span class="bccnt">4 Books</span></div>
+      <div class="books-class-card bc12" onclick="openBooksClass(12)" style="min-width:200px;max-width:270px;"> <span class="bcnum">12</span> <div class="bclabel">CLASS XII</div> <div class="bcdesc">NCERT, RD Sharma, Arihant, Cengage</div>              <span class="bccnt">5 Books</span></div>
+    </div>
+    <div style="text-align:center;margin-top:1rem;font-size:12px;color:var(--text-sec);letter-spacing:.5px;">
+      📌 Abhi saari books <span style="color:var(--gold);font-weight:700;">Coming Soon</span> hain — jald hi PDFs upload ki jaayengi
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BOOKS CLASS PAGE ==================== -->
+<div id="booksClassPage">
+  <div class="books-page-header">
+    <button class="books-back-btn" onclick="closeBooksClass()">← Back</button>
+    <span style="font-size:40px;display:block;margin-bottom:6px;animation:floatIcon 3s ease-in-out infinite;">📚</span>
+    <h1 id="booksClassTitle">Books</h1>
+    <div class="bph-sub" id="booksClassDesc"></div>
+    <div style="margin-top:8px;"><span style="font-size:11px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:var(--gold);padding:3px 12px;border-radius:20px;font-weight:700;letter-spacing:1px;">📌 PDF Upload — Coming Soon</span></div>
+  </div>
+  <div class="books-container">
+    <div class="book-cards-grid" id="booksClassGrid"></div>
+  </div>
+</div>
+
+<script>
+// ======= BOOKS DATA =======
+var _booksData = {
+  6:  { label:'Class VI',   desc:'Basic math books for class 6',
+        books:[{title:'NCERT Mathematics Class 6',author:'NCERT',icon:'📘',tags:['NCERT','Official'],pdf:null},{title:'RS Aggarwal Class 6',author:'RS Aggarwal',icon:'📙',tags:['Practice','Problems'],pdf:null},{title:'RD Sharma Class 6',author:'RD Sharma',icon:'📗',tags:['Concepts','Solved Ex'],pdf:null}]},
+  7:  { label:'Class VII',  desc:'Best math reference books for class 7',
+        books:[{title:'NCERT Mathematics Class 7',author:'NCERT',icon:'📘',tags:['NCERT','Official'],pdf:null},{title:'RS Aggarwal Class 7',author:'RS Aggarwal',icon:'📙',tags:['Practice','Problems'],pdf:null},{title:'RD Sharma Class 7',author:'RD Sharma',icon:'📗',tags:['Concepts','Solved Ex'],pdf:null}]},
+  8:  { label:'Class VIII', desc:'Equations, geometry, mensuration books',
+        books:[{title:'NCERT Mathematics Class 8',author:'NCERT',icon:'📘',tags:['NCERT','Official'],pdf:null},{title:'RS Aggarwal Class 8',author:'RS Aggarwal',icon:'📙',tags:['Practice','Problems'],pdf:null},{title:'RD Sharma Class 8',author:'RD Sharma',icon:'📗',tags:['Concepts','Solved Ex'],pdf:null}]},
+  9:  { label:'Class IX',   desc:'Polynomials, geometry, statistics books',
+        books:[{title:'NCERT Mathematics Class 9',author:'NCERT',icon:'📘',tags:['NCERT','Official'],pdf:null},{title:'RS Aggarwal Class 9',author:'RS Aggarwal',icon:'📙',tags:['Practice','Problems'],pdf:null},{title:'RD Sharma Class 9',author:'RD Sharma',icon:'📗',tags:['Concepts','Solved Ex'],pdf:null}]},
+  10: { label:'Class X',   desc:'Board exam aur foundation prep books',
+        books:[{title:'NCERT Mathematics Class 10',author:'NCERT',icon:'📘',tags:['NCERT','Official','Boards'],pdf:null},{title:'RS Aggarwal Class 10',author:'RS Aggarwal',icon:'📙',tags:['Practice','Boards Prep'],pdf:null},{title:'RD Sharma Class 10',author:'RD Sharma',icon:'📗',tags:['Concepts','Solved Ex'],pdf:null}]},
+  11: { label:'Class XI',   desc:'IIT JEE foundation books for class 11',
+        books:[{title:'NCERT Mathematics Class 11',author:'NCERT',icon:'📘',tags:['NCERT','Official'],pdf:null},{title:'RD Sharma Class 11',author:'RD Sharma',icon:'📗',tags:['IIT Prep','Detailed'],pdf:null},{title:'S.L. Loney Trigonometry',author:'S.L. Loney',icon:'📐',tags:['Trigonometry','Classic'],pdf:null},{title:'Algebra by Hall & Knight',author:'Hall & Knight',icon:'🔢',tags:['Algebra','Advanced'],pdf:null}]},
+  12: { label:'Class XII',  desc:'IIT JEE Mains & Advanced books for class 12',
+        books:[{title:'NCERT Mathematics Class 12 Part 1',author:'NCERT',icon:'📘',tags:['NCERT','Official','Part 1'],pdf:null},{title:'NCERT Mathematics Class 12 Part 2',author:'NCERT',icon:'📘',tags:['NCERT','Official','Part 2'],pdf:null},{title:'RD Sharma Class 12',author:'RD Sharma',icon:'📗',tags:['IIT JEE','Detailed'],pdf:null},{title:'Arihant Skills in Math',author:'Arihant',icon:'🏆',tags:['IIT JEE','Advanced'],pdf:null},{title:'Cengage Mathematics',author:'Cengage',icon:'📕',tags:['IIT Advanced','Complete'],pdf:null}]}
+};
+var _accentMap = {6:'linear-gradient(90deg,#FF6E6E,#FF4081)',7:'linear-gradient(90deg,#FFA500,#FFD700)',8:'linear-gradient(90deg,#00E676,#00BCD4)',9:'linear-gradient(90deg,#B388FF,#7C4DFF)',10:'linear-gradient(90deg,#00E5FF,#0091EA)',11:'linear-gradient(90deg,#00E5FF,#B388FF)',12:'linear-gradient(90deg,#FFD700,#FFA500)'};
+
+function openBooksPage() {
+  document.getElementById('landingPage').style.display = 'none';
+  document.getElementById('booksPage').style.display = 'block';
+  window.scrollTo(0,0);
+}
+function closeBooksPage() {
+  document.getElementById('booksPage').style.display = 'none';
+  document.getElementById('landingPage').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+function openBooksClass(cls) {
+  var data = _booksData[cls];
+  document.getElementById('booksPage').style.display = 'none';
+  document.getElementById('booksClassPage').style.display = 'block';
+  document.getElementById('booksClassTitle').textContent = '📖 ' + data.label + ' — Math Books';
+  document.getElementById('booksClassDesc').textContent = data.desc;
+  var html = '';
+  data.books.forEach(function(b) {
+    var hasPdf = !!b.pdf;
+    html += '<div class="book-card '+(hasPdf?'has-pdf':'no-pdf')+'" style="--bk-accent:'+_accentMap[cls]+';" '+(hasPdf?'onclick="window.open(\''+b.pdf+'\',\'_blank\')"':'')+' >';
+    html += '<div class="bk-top"><div class="bk-icon">'+b.icon+'</div><div><div class="bk-title">'+b.title+'</div><div class="bk-author">✍️ '+b.author+'</div></div></div>';
+    html += '<div class="bk-tags">'+b.tags.map(function(t){return'<span class="bk-tag">'+t+'</span>';}).join('')+'</div>';
+    html += '<div class="bk-foot">';
+    if(hasPdf){ html += '<span class="bk-status avail">✅ PDF Ready</span><button class="bk-openbtn">📄 Open PDF</button>'; }
+    else       { html += '<span class="bk-status soon">🔒 Coming Soon</span>'; }
+    html += '</div></div>';
+  });
+  document.getElementById('booksClassGrid').innerHTML = html;
+  window.scrollTo(0,0);
+}
+function closeBooksClass() {
+  document.getElementById('booksClassPage').style.display = 'none';
+  document.getElementById('booksPage').style.display = 'block';
+  window.scrollTo(0,0);
+}
+</script>
+
 </body>
 </html>
